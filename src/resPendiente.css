@@ -1,128 +1,76 @@
-/* --- Estilo general --- */
-body {
-    font-family: 'Segoe UI', sans-serif;
-    margin: 0;
-    background-color: #f5f6fa;
-    color: #2c3e50;
-}
-
-/* --- Menú --- */
-.menu {
-    display: flex;
-    list-style: none;
-    padding: 10px;
-    margin: 0;
-}
-
-.menu li {
-    margin-right: 20px;
-}
-
-.menu a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.menu a:hover {
-    text-decoration: underline;
-}
-
-/* --- Título principal --- */
-.titulo {
-    text-align: center;
-    color: white;
-    background-color: #273c75;
-    padding: 15px 0;
-    margin: 0;
-    font-size: 24px;
-}
-
-/* --- Contenedor principal de todas las reservas --- */
-.container{
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 20px;
-    padding: 20px;
-    max-width: 1450px;
+/* --- Contenedor principal de las reservas --- */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1200px;
 }
 
 /* --- Tarjeta individual de reserva --- */
 .reserva-card {
-    background-color: #ffffff;
-    border: 1px solid #343333;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(6, 6, 6, 0.1);
-    width: 330px;                /* ancho fijo para que se vean ordenadas */
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease;
+  background-color: #ffffff;
+  border: 1px solid #343333;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(6, 6, 6, 0.1);
+  width: 330px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
 }
 
 .reserva-card:hover {
-    transform: translateY(-4px);
+  transform: translateY(-4px);
 }
 
 /* --- Información general --- */
 .info-general p {
-    margin: 5px 0;
+  margin: 5px 0;
 }
 
 /* --- Caja de utensilios con scroll --- */
 .utensilios-box {
-    background-color: #f0f0f0;
-    padding: 10px 15px;
-    border-radius: 8px;
-    max-height: 120px;     /* limita el tamaño */
-    overflow-y: auto;      /* scroll si hay muchos utensilios */
-    margin-top: 10px;
+  background-color: #f0f0f0;
+  padding: 10px 15px;
+  border-radius: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+  margin-top: 10px;
 }
 
 .utensilios-box h3 {
-    margin-top: 0;
-    font-size: 16px;
-    color: #273c75;
+  margin-top: 0;
+  font-size: 16px;
+  color: #273c75;
 }
 
 .utensilios-box ul {
-    margin: 0;
-    padding-left: 20px;
+  margin: 0;
+  padding-left: 20px;
 }
 
-/* --- Botones --- */
+/* --- Botones de acción --- */
 .botones {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
 }
 
-button {
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
-    cursor: pointer;
-    color: white;
-    font-weight: bold;
-    font-size: 15px;
-    transition: background-color 0.2s ease;
-}
-
-/* --- Botones personalizados --- */
 .btnEditar {
-    background-color: #273c75; 
+  background-color: #273c75;
 }
 
 .btnEditar:hover {
-    background-color: #1b2c57;
+  background-color: #1b2c57;
 }
 
 .btnEliminar {
-    background-color: #f44336;
+  background-color: #f44336;
 }
 
 .btnEliminar:hover {
-    background-color: #d32f2f;
+  background-color: #d32f2f;
 }

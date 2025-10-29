@@ -39,30 +39,6 @@ function Reservas() {
       duracion: e.target.duracion.value,
       estado: "hecha"
     };
-
-    try {
-      const res = await fetch("http://localhost/club-backend/guardarReservas.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(datosReserva)
-      });
-
-      const data = await res.json();
-
-      if (data.success) {
-        alert("Reserva guardada correctamente");
-        e.target.reset();
-        setMostrarFacilidades(false);
-        setMostrarUtensilios(false);
-        setUtensilios([{ id: 1, value: "", cantidad: 1 }]);
-      } else {
-        alert("Error al guardar reserva: " + data.error);
-      }
-
-    } catch (err) {
-      console.error(err);
-      alert("Error de conexión con el backend");
-    }
   };
 
   return (

@@ -6,35 +6,21 @@ const ReservasHechas = () => {
   const [reservas, setReservas] = useState([]);
   const [loading, setLoading] = useState(true);
 
-const cargarReservas = async () => {
-  setLoading(true);
-  try {
-    const res = await fetch("http://localhost/club-backend/listarReservas.php");
-    const json = await res.json(); // json = { success: true, data: [...] }
-
-    if (json.success) {
-      const hechas = json.data.filter(r => r.estado === "hecha");
-      setReservas(hechas);
-    } else {
-      console.error("Error en el backend:", json.error);
-      setReservas([]);
-    }
-  } catch (err) {
-    console.error("Error al cargar reservas:", err);
-    setReservas([]);
-  }
-  setLoading(false);
-};
-
-  useEffect(() => {
-    cargarReservas();
-  }, []);
-
   return (
     <div>
       <header>
-        <h1 className="titulo">Reservas Realizadas</h1>
+        <h1 className="titulo">Historial de Reservas</h1>
       </header>
+      <div className="header-bottom">
+        <div className="menu-right">
+          <ul>
+            <li onClick={() => navigate("/")}>Home</li>
+            <li onClick={() => navigate("/cobros")}>Cobros</li>
+            <li onClick={() => navigate("/reservas")}>Reservas</li>
+            <li onClick={() => navigate("/historial")}>Socios agregados</li>
+          </ul>
+        </div>
+      </div>
       <main className="container">
         {loading && <p>Cargando reservas...</p>}
         {!loading && reservas.length === 0 && <p>No hay reservas realizadas</p>}

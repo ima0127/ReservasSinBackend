@@ -15,7 +15,7 @@ function App() {
       <nav className="navMenu">
         <button className="btnFunciones" onClick={() => setPestana("form")}>Reservar</button>
         <button className="btnFunciones" onClick={() => setPestana("pendientes")}>Pendientes</button>
-        <button className="btnFunciones" onClick={() => setPestana("hechas")}>Hechas</button>
+        <button className="btnFunciones" onClick={() => setPestana("hechas")}>Historial</button>
       </nav>
     </div>
   );

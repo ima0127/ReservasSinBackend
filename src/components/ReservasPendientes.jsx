@@ -6,85 +6,21 @@ const ReservasPendientes = () => {
   const [reservas, setReservas] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Cargar reservas pendientes desde el backend
-const cargarReservas = async () => {
-  setLoading(true);
-  try {
-    const res = await fetch("http://localhost/club-backend/listarReservas.php");
-    const json = await res.json(); // json = { success: true, data: [...] }
-
-    if (json.success) {
-      const hechas = json.data.filter(r => r.estado === "hecha");
-      setReservas(hechas);
-    } else {
-      console.error("Error en el backend:", json.error);
-      setReservas([]);
-    }
-  } catch (err) {
-    console.error("Error al cargar reservas:", err);
-    setReservas([]);
-  }
-  setLoading(false);
-};
-
-
-  // Eliminar reserva usando backend
-  const eliminarReserva = async (id) => {
-  if (window.confirm("¿Seguro que deseas cancelar esta reserva?")) {
-    try {
-      const res = await fetch(`http://localhost/club-backend/eliminarReservas.php`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id })
-      });
-      const data = await res.json();
-      if (data.success) {
-        alert("Reserva eliminada con éxito");
-        cargarReservas(); // recarga la lista
-      } else {
-        alert("Error al eliminar la reserva");
-      }
-    } catch (err) {
-      console.error("Error al eliminar reserva:", err);
-      alert("Ocurrió un error al eliminar la reserva");
-    }
-  }
-};
-
-
-  // Editar duración usando backend
-  const editarReserva = async (id) => {
-    const nuevaDuracion = prompt("Ingrese nueva duración (horas):");
-    if (nuevaDuracion) {
-      try {
-        const res = await fetch(`http://localhost/club-backend/actualizarReservas.php`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ id, duracion: nuevaDuracion })
-        });
-        const data = await res.json();
-        if (data.success) {
-          alert("Reserva modificada correctamente");
-          cargarReservas();
-        } else {
-          alert("Error al modificar la reserva");
-        }
-      } catch (err) {
-        console.error("Error al actualizar reserva:", err);
-        alert("Ocurrió un error al modificar la reserva");
-      }
-    }
-  };
-
-  useEffect(() => {
-    cargarReservas();
-  }, []);
-
   return (
     <div>
       <header>
         <h1 className="titulo">Reservas Pendientes</h1>
       </header>
+      <div className="header-bottom">
+        <div className="menu-right">
+          <ul>
+            <li onClick={() => navigate("/")}>Home</li>
+            <li onClick={() => navigate("/cobros")}>Cobros</li>
+            <li onClick={() => navigate("/reservas")}>Reservas</li>
+            <li onClick={() => navigate("/historial")}>Socios agregados</li>
+          </ul>
+        </div>
+      </div>
 
       <main className="container">
         {loading && <p>Cargando reservas...</p>}
